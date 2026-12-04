@@ -253,6 +253,8 @@ public class AxolotlCatalogScreen extends Screen {
 			//?} else {
 			/*Axolotl axolotl = new Axolotl(EntityType.AXOLOTL, level);
 			*///?}
+			// 26.3 refuses to render an entity without an id; negative ones never clash with the level's
+			axolotl.setId(-1000 - i);
 			VariantAccess.set(axolotl, id);
 			axolotl.setNoAi(true);
 			axolotl.setOnGround(true);
