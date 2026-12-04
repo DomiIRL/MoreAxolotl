@@ -46,6 +46,7 @@ import de.kxmischesdomi.more_axolotl.util.Ids;
 import net.minecraft.resources.Identifier;
 //?} else {
 /*import java.util.UUID;
+import net.minecraft.world.entity.Entity;
 *///?}
 
 /**
@@ -166,6 +167,19 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 			this.level().addParticle(ParticleTypes.GLOW, this.getRandomX(0.6), this.getRandomY(), this.getRandomZ(0.6), 0.0, 0.0, 0.0);
 		}
 	}
+
+	// From 1.21 Axolotl no longer overrides doHurtTarget, Mob.doHurtTarget calls playAttackSound on a hit
+	//? if >=1.21 {
+	@Inject(method = "playAttackSound", at = @At("HEAD"))
+	private void moreAxolotl$openMouthOnAttack(CallbackInfo ci) {
+		setMouthOpenTicks(Math.max(getMouthOpenTicks(), 10));
+	}
+	//?} else {
+	/*@Inject(method = "doHurtTarget", at = @At("HEAD"))
+	private void moreAxolotl$openMouthOnAttack(Entity target, CallbackInfoReturnable<Boolean> cir) {
+		setMouthOpenTicks(Math.max(getMouthOpenTicks(), 10));
+	}
+	*///?}
 
 	@Inject(method = "usePlayerItem", at = @At("HEAD"), cancellable = true)
 	private void moreAxolotl$usePlayerItem(Player player, InteractionHand hand, ItemStack stack, CallbackInfo ci) {
