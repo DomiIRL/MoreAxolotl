@@ -115,7 +115,7 @@ public final class VariantAccess {
 
 	// MavAPI 1 names its variants by their full id, vanilla ones keep their bare name
 	private static Identifier id(Axolotl.Variant variant) {
-		return Ids.parse(variant.getName());
+		return Ids.parse(((AxolotlVariantAccessor) (Object) variant).moreAxolotl$name());
 	}
 	*///?}
 
