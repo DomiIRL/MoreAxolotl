@@ -3,7 +3,7 @@
 
 import de.kxmischesdomi.more_axolotl.MoreAxolotl;
 import de.kxmischesdomi.more_axolotl.common.registry.ModItems;
-import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.village.VillagerTradesEvent;

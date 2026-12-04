@@ -45,14 +45,22 @@ stonecutter parameters {
             replace("\\bIdentifier\\b", "ResourceLocation", "\\bResourceLocation\\b", "Identifier")
         }
 
-        // GuiGraphics arrived in 1.20; before it screens drew through a PoseStack
+        // GuiGraphics arrived in 1.20; before it the catalog draws through a LegacyGraphics around the PoseStack.
+        // A replacement is undone on the other side of its condition, so the old name has to be unique.
         regex(before1_20) {
-            replace("(?<![./\\w])GuiGraphicsExtractor\\b", "PoseStack", "(?<![./\\w])PoseStack\\b", "GuiGraphicsExtractor")
+            replace("(?<![./\\w])GuiGraphicsExtractor\\b", "LegacyGraphics", "(?<![./\\w])LegacyGraphics\\b", "GuiGraphicsExtractor")
         }
         regex(before1_20) {
             replace(
-                "net([./])minecraft\\1client\\1gui\\1GuiGraphicsExtractor\\b", "com$1mojang$1blaze3d$1vertex$1PoseStack",
-                "com([./])mojang\\1blaze3d\\1vertex\\1PoseStack\\b", "net$1minecraft$1client$1gui$1GuiGraphicsExtractor",
+                "net([./])minecraft\\1client\\1gui\\1GuiGraphicsExtractor\\b", "de$1kxmischesdomi$1more_axolotl$1client$1screen$1LegacyGraphics",
+                "de([./])kxmischesdomi\\1more_axolotl\\1client\\1screen\\1LegacyGraphics\\b", "net$1minecraft$1client$1gui$1GuiGraphicsExtractor",
+            )
+        }
+
+        regex(before1_21_11) {
+            replace(
+                "entity([./])npc\\1villager\\1VillagerProfession\\b", "entity$1npc$1VillagerProfession",
+                "entity([./])npc\\1VillagerProfession\\b", "entity$1npc$1villager$1VillagerProfession",
             )
         }
 

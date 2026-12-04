@@ -232,7 +232,7 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 		this.entityData.set(LEAF_DURABILITY, durability);
 		if (hasLeaf() && durability < 0) {
 			setLeaf(false);
-			this.playSound(SoundEvents.ITEM_BREAK/*? if >=1.21.2 {*/.value()/*?}*/, 0.5F, 1F);
+			this.playSound(SoundEvents.ITEM_BREAK/*? if >=1.21.5 {*/.value()/*?}*/, 0.5F, 1F);
 		}
 	}
 

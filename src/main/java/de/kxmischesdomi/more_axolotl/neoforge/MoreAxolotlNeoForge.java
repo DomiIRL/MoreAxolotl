@@ -10,7 +10,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 //? if <26.1 {
-import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 //?}
@@ -37,7 +37,11 @@ public class MoreAxolotlNeoForge {
 		//? if <26.1 {
 		NeoForge.EVENT_BUS.addListener(VillagerTradesEvent.class, event -> {
 			if (event.getType().equals(VillagerProfession.FISHERMAN)) {
-				event.getTrades().get(1).add((trader, random) -> MoreAxolotl.catalogOffer());
+				//? if >=1.21.11 {
+				event.getTrades().get(1).add((level, trader, random) -> MoreAxolotl.catalogOffer());
+				//?} else {
+				/^event.getTrades().get(1).add((trader, random) -> MoreAxolotl.catalogOffer());
+				^///?}
 			}
 		});
 		//?}

@@ -34,6 +34,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 //? if <1.20 {
 /*import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiComponent;
 *///?}
 
@@ -120,12 +121,21 @@ public class AxolotlCatalogScreen extends Screen {
 		super.render(graphics, mouseX, mouseY, delta);
 		renderPages(graphics, mouseX, mouseY);
 	}
-	*///?} else {
+	*///?} else if >=1.20 {
 	/*@Override
 	public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
 		this.renderBackground(graphics);
 		blitBook(graphics);
 		super.render(graphics, mouseX, mouseY, delta);
+		renderPages(graphics, mouseX, mouseY);
+	}
+	*///?} else {
+	/*@Override
+	public void render(PoseStack poseStack, int mouseX, int mouseY, float delta) {
+		GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(poseStack);
+		this.renderBackground(poseStack);
+		blitBook(graphics);
+		super.render(poseStack, mouseX, mouseY, delta);
 		renderPages(graphics, mouseX, mouseY);
 	}
 	*///?}
@@ -269,7 +279,7 @@ public class AxolotlCatalogScreen extends Screen {
 		*///?} else {
 		/*RenderSystem.setShaderTexture(0, CATALOG);
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		GuiComponent.blit(graphics, x, y, 0, 0, UI_WIDTH, UI_HEIGHT, UI_WIDTH, UI_HEIGHT);
+		GuiComponent.blit(graphics.pose(), x, y, 0, 0, UI_WIDTH, UI_HEIGHT, UI_WIDTH, UI_HEIGHT);
 		*///?}
 	}
 
@@ -292,7 +302,7 @@ public class AxolotlCatalogScreen extends Screen {
 		//?} else if >=1.20 {
 		/*graphics.drawString(this.font, text, scaledX, scaledY, TEXT_COLOR, false);
 		*///?} else {
-		/*this.font.draw(graphics, text, scaledX, scaledY, TEXT_COLOR);
+		/*this.font.draw(graphics.pose(), text, scaledX, scaledY, TEXT_COLOR);
 		*///?}
 		//? if >=1.21.6 {
 		graphics.pose().popMatrix();
@@ -307,7 +317,7 @@ public class AxolotlCatalogScreen extends Screen {
 		//?} else if >=1.20 {
 		/*graphics.renderFakeItem(stack, x, y);
 		*///?} else if >=1.19.4 {
-		/*this.itemRenderer.renderGuiItem(graphics, stack, x, y);
+		/*this.itemRenderer.renderGuiItem(graphics.pose(), stack, x, y);
 		*///?} else {
 		/*this.itemRenderer.renderGuiItem(stack, x, y);
 		*///?}
@@ -319,7 +329,7 @@ public class AxolotlCatalogScreen extends Screen {
 		//?} else if >=1.20 {
 		/*graphics.renderTooltip(this.font, text, mouseX, mouseY);
 		*///?} else {
-		/*this.renderTooltip(graphics, text, mouseX, mouseY);
+		/*this.renderTooltip(graphics.pose(), text, mouseX, mouseY);
 		*///?}
 	}
 
@@ -338,7 +348,7 @@ public class AxolotlCatalogScreen extends Screen {
 		*///?} else if >=1.20 {
 		/*InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x, y, size, -60, -40, entity);
 		*///?} else if >=1.19.4 {
-		/*InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x, y, size, -60, -40, entity);
+		/*InventoryScreen.renderEntityInInventoryFollowsMouse(graphics.pose(), x, y, size, -60, -40, entity);
 		*///?} else {
 		/*InventoryScreen.renderEntityInInventory(x, y, size, -60, -40, entity);
 		*///?}
