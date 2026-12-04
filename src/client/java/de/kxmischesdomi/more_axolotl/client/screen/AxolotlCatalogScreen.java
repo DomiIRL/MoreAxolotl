@@ -227,7 +227,7 @@ public class AxolotlCatalogScreen extends Screen {
 		//? if >=1.19.3 {
 		player.connection.sendCommand(command);
 		//?} else if >=1.19 {
-		/*player.command(command);
+		/*player.commandUnsigned(command);
 		*///?} else {
 		/*player.chat("/" + command);
 		*///?}

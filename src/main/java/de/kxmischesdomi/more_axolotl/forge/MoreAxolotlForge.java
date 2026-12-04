@@ -10,10 +10,14 @@ import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
+//? if >=1.20 {
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+//?} else if >=1.19.3 {
+/^import net.minecraftforge.event.CreativeModeTabEvent;
+^///?}
 //? if >=1.19.3 {
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 //?} else if >=1.19 {
 /^import net.minecraft.core.Registry;
 ^///?}
@@ -65,12 +69,13 @@ public class MoreAxolotlForge {
 	//?}
 
 	//? if >=1.19.3 {
+	//? if >=1.20 {
 	private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-		//? if >=1.20 {
 		if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
-		//?} else {
-		/^if (event.getTab() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-		^///?}
+	//?} else {
+	/^private static void onBuildCreativeTab(CreativeModeTabEvent.BuildContents event) {
+		if (event.getTab() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+	^///?}
 			event.accept(ModItems.AXOLOTL_CATALOG);
 		}
 	}
