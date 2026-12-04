@@ -67,6 +67,7 @@ tasks {
         val props = mapOf(
             "version" to prop("mod.version"),
             "minecraft" to prop("mod.mc_compat"),
+            "mavapi" to prop("mod.mavapi_compat"),
             // FML 12 (26.3) rejects logoFile, every older FML only knows logoFile
             "icon_key" to if (sc.current.parsed >= "26.3") "iconFile" else "logoFile",
         )

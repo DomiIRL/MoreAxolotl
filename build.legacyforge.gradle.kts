@@ -74,6 +74,7 @@ tasks {
         val props = mapOf(
             "version" to prop("mod.version"),
             "minecraft" to prop("mod.mc_compat"),
+            "mavapi" to prop("mod.mavapi_compat"),
             "pack_format" to "\"pack_format\": ${prop("mod.pack_format")}",
         )
         inputs.properties(props)

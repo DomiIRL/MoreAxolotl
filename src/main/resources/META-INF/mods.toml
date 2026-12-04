@@ -22,6 +22,6 @@ side = "BOTH"
 [[dependencies.more_axolotl]]
 modId = "mavapi"
 mandatory = true
-versionRange = "*"
+versionRange = "${mavapi}"
 ordering = "AFTER"
 side = "BOTH"

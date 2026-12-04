@@ -37,7 +37,7 @@
 	"depends": {
 		"minecraft": "${minecraft}",
 		"fabric-api": "*",
-		"mavapi": "*"
+		"mavapi": "${mavapi}"
 	},
 
 	"custom": {

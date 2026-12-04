@@ -60,6 +60,7 @@ tasks {
         val props = mapOf(
             "version" to prop("mod.version"),
             "minecraft" to prop("mod.mc_compat"),
+            "mavapi" to prop("mod.mavapi_compat"),
         )
         inputs.properties(props)
         filesMatching("fabric.mod.json") { expand(props) }
