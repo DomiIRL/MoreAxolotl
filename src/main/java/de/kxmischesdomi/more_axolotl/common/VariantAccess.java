@@ -98,16 +98,19 @@ public final class VariantAccess {
 	}
 	//?} else {
 	/*private static Stream<Identifier> ids(RegistryAccess access) {
-		return Stream.of(Axolotl.Variant.values()).map(VariantAccess::id);
+		return variants().map(VariantAccess::id);
+	}
+
+	private static Stream<Axolotl.Variant> variants() {
+		//? if <1.19 {
+		/^return Stream.of(AxolotlVariantAccessor.moreAxolotl$byId()).filter(java.util.Objects::nonNull);
+		^///?} else {
+		return Stream.of(Axolotl.Variant.values());
+		//?}
 	}
 
 	public static Axolotl.Variant variant(Identifier id) {
-		for (Axolotl.Variant variant : Axolotl.Variant.values()) {
-			if (id(variant).equals(id)) {
-				return variant;
-			}
-		}
-		return null;
+		return variants().filter(variant -> id(variant).equals(id)).findFirst().orElse(null);
 	}
 
 	// MavAPI 1 names its variants by their full id, vanilla ones keep their bare name

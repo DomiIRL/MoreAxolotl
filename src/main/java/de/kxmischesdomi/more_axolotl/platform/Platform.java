@@ -1,6 +1,6 @@
 package de.kxmischesdomi.more_axolotl.platform;
 
-//? if forge && <1.19.3 {
+//? if forge && <1.19.4 {
 /*import net.minecraftforge.registries.RegistryManager;
 *///?}
 //? if forge && <1.19 {
@@ -22,8 +22,8 @@ public final class Platform {
 		((IForgeRegistryEntry<?>) value).setRegistryName(id);
 		((IForgeRegistry) RegistryManager.ACTIVE.getRegistry(registry.key().location())).register((IForgeRegistryEntry) value);
 		return value;
-		*///?} else if forge && <1.19.3 {
-		/*// Forge locks the vanilla registry views before 1.19.3; during RegisterEvent its own registries take the entry
+		*///?} else if forge && <1.19.4 {
+		/*// Forge locks the vanilla registry views before 1.19.4; during RegisterEvent its own registries take the entry
 		RegistryManager.ACTIVE.<V>getRegistry(registry.key()).register(id, value);
 		return value;
 		*///?} else {
