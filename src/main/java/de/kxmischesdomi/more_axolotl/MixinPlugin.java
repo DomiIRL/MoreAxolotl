@@ -9,8 +9,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-// Adds the mixins whose targets only exist on some Minecraft versions, a mixin json can't be versioned
+// Adds the mixins that only apply on some nodes, a mixin json can't be versioned
 public abstract class MixinPlugin implements IMixinConfigPlugin {
+
+	public static final class Common extends MixinPlugin {
+
+		@Override
+		public List<String> getMixins() {
+			List<String> mixins = new ArrayList<>();
+			//? if !mav2 {
+			/*mixins.add("common.AxolotlInvoker");
+			mixins.add("common.AxolotlVariantAccessor");
+			*///?}
+			return mixins;
+		}
+	}
 
 	public static final class Client extends MixinPlugin {
 

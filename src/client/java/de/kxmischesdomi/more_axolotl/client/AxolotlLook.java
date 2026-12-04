@@ -8,7 +8,6 @@ import de.kxmischesdomi.more_axolotl.util.Ids;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
 
-// What MoreAxolotl draws for one axolotl in one frame. The variant is the one its name asks for, if any.
 public record AxolotlLook(Identifier variant, boolean renamed, boolean leaf, float leafDurability, boolean mouthOpen, int age, boolean baby) {
 
 	public static AxolotlLook of(Axolotl axolotl) {

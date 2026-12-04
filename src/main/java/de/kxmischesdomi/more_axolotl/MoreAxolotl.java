@@ -33,10 +33,9 @@ public final class MoreAxolotl {
 		return Ids.of(NAMESPACE, path);
 	}
 
-	// MavAPI 1 extends the Axolotl.Variant enum at runtime; MavAPI 2 reads the variants from data/more-axolotl/mavapi
-	public static void registerVariants() {
-		//? if !mav2 {
-		/*// Worlds from before MavAPI saved the variant as this number
+	//? if !mav2 {
+	/*public static void registerVariants() {
+		// Worlds from before MavAPI saved the variant as this number
 		int legacyIndex = 100;
 		for (CustomAxolotlVariant variant : CustomAxolotlVariant.values()) {
 			ModdedAxolotlVariant.Builder builder = ModdedAxolotlVariant.register(variant.id());
@@ -48,8 +47,8 @@ public final class MoreAxolotl {
 			}
 			builder.build();
 		}
-		*///?}
 	}
+	*///?}
 
 	// A fisherman's first level trade below 26.1; from 26.1 trades are data, see data/more-axolotl/villager_trade
 	public static MerchantOffer catalogOffer() {

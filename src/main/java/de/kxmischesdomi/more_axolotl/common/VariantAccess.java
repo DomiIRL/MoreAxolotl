@@ -21,8 +21,6 @@ import net.minecraft.resources.ResourceKey;
 import de.kxmischesdomi.more_axolotl.mixin.common.AxolotlVariantAccessor;
 *///?}
 
-// MoreAxolotl works on variant ids; this is the one place that knows how MavAPI stores them.
-// MavAPI 1 extends the vanilla Axolotl.Variant enum, MavAPI 2 keeps a datapack registry of its own.
 public final class VariantAccess {
 
 	private VariantAccess() {

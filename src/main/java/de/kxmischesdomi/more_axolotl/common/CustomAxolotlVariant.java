@@ -30,18 +30,12 @@ public enum CustomAxolotlVariant {
 	SCULK("sculk", false),
 	;
 
-	private final String name;
 	private final boolean natural;
 	private final Identifier id;
 
 	CustomAxolotlVariant(String name, boolean natural) {
-		this.name = name;
 		this.natural = natural;
 		this.id = Ids.of(MoreAxolotl.NAMESPACE, name);
-	}
-
-	public String getName() {
-		return this.name;
 	}
 
 	public boolean isNatural() {

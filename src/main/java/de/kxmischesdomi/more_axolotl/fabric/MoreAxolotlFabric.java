@@ -21,7 +21,9 @@ public class MoreAxolotlFabric implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		MoreAxolotl.registerVariants();
+		//? if !mav2 {
+		/*MoreAxolotl.registerVariants();
+		*///?}
 		ModItems.init();
 
 		//? if >=26.1 {

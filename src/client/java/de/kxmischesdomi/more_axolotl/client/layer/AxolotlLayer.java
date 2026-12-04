@@ -22,7 +22,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
 *///?}
 
-// A layer drawn with the axolotl's own model and a texture of MoreAxolotl's
 //? if >=1.21.2 {
 public abstract class AxolotlLayer<M extends EntityModel<? super AxolotlRenderState>> extends RenderLayer<AxolotlRenderState, M> {
 //?} else {

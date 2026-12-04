@@ -19,8 +19,6 @@ import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 public class MoreAxolotlNeoForge {
 
 	public MoreAxolotlNeoForge(IEventBus modBus) {
-		MoreAxolotl.registerVariants();
-
 		// Vanilla registries only accept entries while their RegisterEvent runs
 		modBus.addListener(RegisterEvent.class, event -> {
 			if (event.getRegistryKey().equals(Registries.ITEM)) {

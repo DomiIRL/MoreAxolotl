@@ -3,11 +3,10 @@
   "minVersion": "0.8",
   "package": "de.kxmischesdomi.more_axolotl.mixin",
   "compatibilityLevel": "JAVA_17",
+  "plugin": "de.kxmischesdomi.more_axolotl.MixinPlugin$Common",
   "mixins": [
     "common.AxolotlBreedingMixin",
-    "common.AxolotlInvoker",
-    "common.AxolotlMixin",
-    "common.AxolotlVariantAccessor"
+    "common.AxolotlMixin"
   ],
   "injectors": {
     "defaultRequire": 1
