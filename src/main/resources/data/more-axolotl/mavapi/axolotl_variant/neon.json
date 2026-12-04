@@ -1,0 +1,9 @@
+{
+  "asset_id": "more-axolotl:entity/axolotl/axolotl_neon",
+  "baby_asset_id": "more-axolotl:entity/axolotl/axolotl_neon_baby",
+  "spawn_conditions": [
+    {
+      "priority": 0
+    }
+  ]
+}

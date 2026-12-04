@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Custom License"
+issueTrackerURL = "https://github.com/DomiIRL/MoreAxolotl/issues"
+
+[[mods]]
+modId = "more_axolotl"
+version = "${version}"
+displayName = "More Axolotl"
+authors = "KxmischesDomi, SR VRAXX"
+description = "Adds many new realistic axolotl types"
+${icon_key} = "assets/more-axolotl/icon.png"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/more-axolotls"
+
+[[mixins]]
+config = "more-axolotl.mixins.json"
+
+[[mixins]]
+config = "more-axolotl.client.mixins.json"
+
+[[dependencies.more_axolotl]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+side = "BOTH"
+
+[[dependencies.more_axolotl]]
+modId = "mavapi"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

@@ -10,9 +10,9 @@
 		"SR VRAXX"
 	],
 	"contact": {
-		"homepage": "https://www.curseforge.com/minecraft/mc-mods/more-axolotl",
-		"sources": "https://github.com/KxmischesDomi/MoreAxolotls",
-		"issues": "https://github.com/KxmischesDomi/MoreAxolotls/issues"
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/more-axolotls",
+		"sources": "https://github.com/DomiIRL/MoreAxolotl",
+		"issues": "https://github.com/DomiIRL/MoreAxolotl/issues"
 	},
 
 	"license": "Custom License",
@@ -20,19 +20,24 @@
 
 	"entrypoints": {
 		"main": [
-			"de.kxmischesdomi.more_axolotl.MoreAxolotl"
+			"de.kxmischesdomi.more_axolotl.fabric.MoreAxolotlFabric"
 		],
 		"client": [
-			"de.kxmischesdomi.more_axolotl.MoreAxolotlClient"
+			"de.kxmischesdomi.more_axolotl.fabric.MoreAxolotlFabricClient"
 		]
 	},
 	"mixins": [
-		"more-axolotl.mixins.json"
+		"more-axolotl.mixins.json",
+		{
+			"config": "more-axolotl.client.mixins.json",
+			"environment": "client"
+		}
 	],
 
 	"depends": {
-		"minecraft": "1.20.x",
-		"mavapi": ">=1.1.1"
+		"minecraft": "${minecraft}",
+		"fabric-api": "*",
+		"mavapi": "*"
 	},
 
 	"custom": {
@@ -42,5 +47,4 @@
 			}
 		}
 	}
-
 }

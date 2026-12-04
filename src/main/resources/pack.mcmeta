@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "More Axolotl resources",
+    ${pack_format}
+  }
+}

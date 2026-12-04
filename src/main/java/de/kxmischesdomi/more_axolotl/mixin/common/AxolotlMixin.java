@@ -1,45 +1,52 @@
 package de.kxmischesdomi.more_axolotl.mixin.common;
 
+import de.kxmischesdomi.more_axolotl.MoreAxolotl;
 import de.kxmischesdomi.more_axolotl.common.AxolotlAccessor;
 import de.kxmischesdomi.more_axolotl.common.AxolotlVariantManager;
 import de.kxmischesdomi.more_axolotl.common.CustomAxolotlVariant;
-import de.kxmischesdomi.more_axolotl.mixin.server.AxolotlVariantAccessor;
+import de.kxmischesdomi.more_axolotl.common.VariantAccess;
+import de.kxmischesdomi.more_axolotl.util.Tags;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
-import net.minecraft.world.entity.animal.axolotl.Axolotl.Variant;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
-import java.util.UUID;
+//? if >=1.21.6 {
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+//?}
+//? if >=1.20.5 {
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
+//?}
+//? if >=1.21 {
+import de.kxmischesdomi.more_axolotl.util.Ids;
+import net.minecraft.resources.Identifier;
+//?} else {
+/*import java.util.UUID;
+*///?}
 
 /**
  * @author KxmischesDomi | https://github.com/kxmischesdomi
@@ -48,45 +55,123 @@ import java.util.UUID;
 @Mixin(Axolotl.class)
 public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 
-	@Shadow @Final private static EntityDataAccessor<Integer> DATA_VARIANT;
+	// MavAPI 2 takes over every INT entity data Axolotl defines in its static init, so the mouth ticks are a BYTE
+	@Unique private static final EntityDataAccessor<Boolean> HAS_LEAF = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.BOOLEAN);
+	@Unique private static final EntityDataAccessor<Float> LEAF_DURABILITY = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.FLOAT);
+	@Unique private static final EntityDataAccessor<Byte> MOUTH_OPEN_TICKS = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.BYTE);
 
-	@Shadow public abstract InteractionResult mobInteract(Player player, InteractionHand hand);
+	//? if >=1.21 {
+	@Unique private static final Identifier LEAF_ARMOR = Ids.of(MoreAxolotl.NAMESPACE, "leaf_armor");
+	//?} else {
+	/*@Unique private static final UUID LEAF_ARMOR = UUID.fromString("0b66fd1e-2b86-11ec-8d3d-0242ac130003");
+	*///?}
 
-	@Shadow public abstract void setFromBucket(boolean fromBucket);
+	@Unique private int guiAge = 0;
 
-	@Shadow public abstract Variant getVariant();
-
-	@Shadow public abstract MobType getMobType();
-
-	private static final UUID AXOLOTL_ARMOR_BONUS_ID = UUID.fromString("0b66fd1e-2b86-11ec-8d3d-0242ac130003");
-	private static final EntityDataAccessor<Float> LEAF_DURABILITY;
-	private static final EntityDataAccessor<Boolean> HAS_LEAF;
-	private static final EntityDataAccessor<Integer> MOUTH_OPEN_TICKS;
-	public int guiAge = 0;
-
-	public AxolotlMixin(EntityType<? extends Animal> entityType, Level world) {
-		super(entityType, world);
+	protected AxolotlMixin(EntityType<? extends Animal> entityType, Level level) {
+		super(entityType, level);
 	}
 
-	@ModifyArgs(method = "getBreedOffspring", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/axolotl/Axolotl;setVariant(Lnet/minecraft/world/entity/animal/axolotl/Axolotl$Variant;)V"))
-	public void getBreedOffspring(Args args, ServerLevel world, AgeableMob entity) {
-		if (args.get(0) != null && !((AxolotlVariantAccessor) args.get(0)).isCommon()) return;
+	//? if >=1.20.5 {
+	@Inject(method = "defineSynchedData", at = @At("TAIL"))
+	private void moreAxolotl$defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+		builder.define(HAS_LEAF, false);
+		builder.define(LEAF_DURABILITY, 0f);
+		builder.define(MOUTH_OPEN_TICKS, (byte) 0);
+	}
+	//?} else {
+	/*@Inject(method = "defineSynchedData", at = @At("TAIL"))
+	private void moreAxolotl$defineSynchedData(CallbackInfo ci) {
+		this.entityData.define(HAS_LEAF, false);
+		this.entityData.define(LEAF_DURABILITY, 0f);
+		this.entityData.define(MOUTH_OPEN_TICKS, (byte) 0);
+	}
+	*///?}
 
-		Axolotl thisEntity = getEntity();
-		Variant variant1 = thisEntity.getVariant();
-		Variant variant2 = ((Axolotl) entity).getVariant();
-		if (variant1 != variant2 && entity.getRandom().nextInt(10) < 4) {
-			Variant result = AxolotlVariantManager.getBreed(variant1, variant2, world.getRandom());
-			if (result != null) {
-				args.set(0, result);
+	//? if >=1.21.6 {
+	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+	private void moreAxolotl$addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
+		output.putBoolean("HasLeaf", hasLeaf());
+		output.putFloat("LeafDurability", getLeafDurability());
+	}
+
+	@Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+	private void moreAxolotl$readAdditionalSaveData(ValueInput input, CallbackInfo ci) {
+		readLeaf(input.getBooleanOr("HasLeaf", false), input.getFloatOr("LeafDurability", 0));
+	}
+	//?} else {
+	/*@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+	private void moreAxolotl$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+		writeLeaf(tag);
+	}
+
+	@Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+	private void moreAxolotl$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+		readLeaf(Tags.getBoolean(tag, "HasLeaf"), Tags.getFloat(tag, "LeafDurability"));
+	}
+	*///?}
+
+	@Inject(method = "saveToBucketTag", at = @At("TAIL"))
+	private void moreAxolotl$saveToBucketTag(ItemStack stack, CallbackInfo ci) {
+		//? if >=1.20.5 {
+		CustomData.update(DataComponents.BUCKET_ENTITY_DATA, stack, this::writeLeaf);
+		//?} else {
+		/*writeLeaf(stack.getOrCreateTag());
+		*///?}
+	}
+
+	@Inject(method = "loadFromBucketTag", at = @At("TAIL"))
+	private void moreAxolotl$loadFromBucketTag(CompoundTag tag, CallbackInfo ci) {
+		readLeaf(Tags.getBoolean(tag, "HasLeaf"), Tags.getFloat(tag, "LeafDurability"));
+	}
+
+	@Unique
+	private void writeLeaf(CompoundTag tag) {
+		tag.putBoolean("HasLeaf", hasLeaf());
+		tag.putFloat("LeafDurability", getLeafDurability());
+	}
+
+	@Unique
+	private void readLeaf(boolean leaf, float durability) {
+		this.entityData.set(HAS_LEAF, leaf);
+		this.entityData.set(LEAF_DURABILITY, durability);
+		updateLeafArmor();
+	}
+
+	@Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
+	private void moreAxolotl$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (stack.is(Items.BIG_DRIPLEAF) && !hasLeaf()) {
+			setLeaf(true);
+			if (!player.getAbilities().instabuild) {
+				stack.shrink(1);
 			}
+			cir.setReturnValue(InteractionResult.SUCCESS);
+		} else if (stack.is(Items.BONE_MEAL) && hasLeaf() && getLeafDurability() <= 10) {
+			setLeafDurability(getLeafDurability() + 5);
+			if (!player.getAbilities().instabuild) {
+				stack.shrink(1);
+			}
+			cir.setReturnValue(InteractionResult.SUCCESS);
 		}
 	}
 
-	@Inject(method = "useRareVariant", at = @At("HEAD"), cancellable = true)
-	private static void useRareVariant(RandomSource random, CallbackInfoReturnable<Boolean> cir) {
-		boolean b = random.nextInt(1200) < AxolotlVariantManager.RARE_BREEDS.get().size() - 1;
-		if (b) cir.setReturnValue(true);
+	@Inject(method = "baseTick", at = @At("HEAD"))
+	private void moreAxolotl$baseTick(CallbackInfo ci) {
+		if (!this.level().isClientSide() && getMouthOpenTicks() > 0) {
+			setMouthOpenTicks(getMouthOpenTicks() - 1);
+		}
+		if (this.level().isClientSide() && this.random.nextInt(7) == 0
+			&& AxolotlVariantManager.isMoreAxolotl(VariantAccess.get((Axolotl) (Object) this), CustomAxolotlVariant.GLOW)) {
+			this.level().addParticle(ParticleTypes.GLOW, this.getRandomX(0.6), this.getRandomY(), this.getRandomZ(0.6), 0.0, 0.0, 0.0);
+		}
+	}
+
+	@Inject(method = "usePlayerItem", at = @At("HEAD"), cancellable = true)
+	private void moreAxolotl$usePlayerItem(Player player, InteractionHand hand, ItemStack stack, CallbackInfo ci) {
+		if (stack.is(Items.TROPICAL_FISH_BUCKET) && player.getAbilities().instabuild) {
+			ci.cancel();
+		}
 	}
 
 	@Override
@@ -95,148 +180,70 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 		super.setInLove(player);
 	}
 
-	@Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
-	public void mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-		ItemStack stackInHand = player.getItemInHand(hand);
-		if (stackInHand.is(Items.BIG_DRIPLEAF) && !hasLeaf()) {
-			setLeaf(true);
-			if (!player.isCreative()) {
-				stackInHand.shrink(1);
-			}
-			cir.setReturnValue(InteractionResult.SUCCESS);
-		} else if (stackInHand.is(Items.BONE_MEAL) && hasLeaf() && getLeafDurability() <= 10) {
-			setLeafDurability(getLeafDurability() + 5);
-			if (!player.isCreative()) {
-				stackInHand.shrink(1);
-			}
-			cir.setReturnValue(InteractionResult.SUCCESS);
-		}
-
-	}
-
-	@Inject(method = "defineSynchedData", at = @At("TAIL"))
-	public void defineSynchedData(CallbackInfo ci) {
-		this.entityData.define(HAS_LEAF, false);
-		this.entityData.define(LEAF_DURABILITY, 0f);
-		this.entityData.define(MOUTH_OPEN_TICKS, 0);
-	}
-
-	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-	public void addAdditionalSaveData(CompoundTag nbt, CallbackInfo ci) {
-		nbt.putBoolean("HasLeaf", entityData.get(HAS_LEAF));
-		nbt.putFloat("LeafDurability", entityData.get(LEAF_DURABILITY));
-	}
-
-	@Inject(method = "readAdditionalSaveData", at = @At("HEAD"))
-	public void readAdditionalSaveData(CompoundTag nbt, CallbackInfo ci) {
-		this.setFromBucket(nbt.getBoolean("FromBucket"));
-		entityData.set(HAS_LEAF, nbt.getBoolean("HasLeaf"));
-		entityData.set(LEAF_DURABILITY, nbt.getFloat("LeafDurability"));
-	}
-
-	@Inject(method = "saveToBucketTag", at = @At("HEAD"))
-	public void saveToBucketTag(ItemStack itemStack, CallbackInfo ci) {
-		CompoundTag compoundTag = itemStack.getOrCreateTag();
-		compoundTag.putBoolean("HasLeaf", entityData.get(HAS_LEAF));
-		compoundTag.putFloat("LeafDurability", entityData.get(LEAF_DURABILITY));
-	}
-
-	@Inject(method = "loadFromBucketTag", at = @At("HEAD"), cancellable = true)
-	public void loadFromBucketTag(CompoundTag nbt, CallbackInfo ci) {
-		entityData.set(HAS_LEAF, nbt.getBoolean("HasLeaf"));
-		entityData.set(LEAF_DURABILITY, nbt.getFloat("LeafDurability"));
-	}
-
-	@Inject(method = "baseTick", at = @At("HEAD"))
-	public void baseTick(CallbackInfo ci) {
-		if (level().isClientSide && getMouthOpenTicks() > 0) {
-			setMouthOpenTicks(getMouthOpenTicks() - 1);
-		}
-		if (getVariant() == CustomAxolotlVariant.GLOW.getVariant()) {
-			if (random.nextInt(7) == 0) {
-				this.level().addParticle(ParticleTypes.GLOW, this.getRandomX(0.6), this.getRandomY(), this.getRandomZ(0.6), 0.0, 0.0, 0.0);
-			}
-		}
-	}
-
-	@Inject(method = "doHurtTarget", at = @At("HEAD"))
-	public void doHurtTarget(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-		setMouthOpenTicks(Math.max(getMouthOpenTicks(), 10));
-	}
-
-	@Inject(method = "usePlayerItem", at = @At("HEAD"), cancellable = true)
-	public void usePlayerItem(Player player, InteractionHand interactionHand, ItemStack itemStack, CallbackInfo ci) {
-		if (itemStack.is(Items.TROPICAL_FISH_BUCKET) && player.getAbilities().instabuild) {
-			ci.cancel();
-		}
-	}
-
-	@Override
-	public int getVariantId() {
-		return entityData.get(DATA_VARIANT);
-	}
-
-	@Override
-	public void setLeaf(boolean leaf) {
-		entityData.set(HAS_LEAF, leaf);
-
-		if (leaf) {
-			setLeafDurability(15);
-		} else {
-			setLeafDurability(0);
-		}
-
-		if (!level().isClientSide) {
-			this.getAttribute(Attributes.ARMOR).removeModifier(AXOLOTL_ARMOR_BONUS_ID);
-
-			if (hasLeaf()) {
-				getAttribute(Attributes.ARMOR).addTransientModifier(new AttributeModifier(AXOLOTL_ARMOR_BONUS_ID, "Axolotl armor bonus", 15, AttributeModifier.Operation.ADDITION));
-			}
-		}
-
-	}
-
+	// Public because Fabric API widens it
 	@Override
 	public void hurtArmor(DamageSource source, float amount) {
-		setLeafDurability(getLeafDurability() - amount);
+		if (hasLeaf()) {
+			setLeafDurability(getLeafDurability() - amount);
+		}
 		super.hurtArmor(source, amount);
 	}
 
 	@Override
+	public void setLeaf(boolean leaf) {
+		this.entityData.set(HAS_LEAF, leaf);
+		setLeafDurability(leaf ? 15 : 0);
+		updateLeafArmor();
+	}
+
+	@Unique
+	private void updateLeafArmor() {
+		if (this.level().isClientSide()) {
+			return;
+		}
+		AttributeInstance armor = this.getAttribute(Attributes.ARMOR);
+		if (armor == null) {
+			return;
+		}
+		armor.removeModifier(LEAF_ARMOR);
+		if (hasLeaf()) {
+			//? if >=1.21 {
+			armor.addTransientModifier(new AttributeModifier(LEAF_ARMOR, 15, AttributeModifier.Operation.ADD_VALUE));
+			//?} else if >=1.20.5 {
+			/*armor.addTransientModifier(new AttributeModifier(LEAF_ARMOR, "Axolotl armor bonus", 15, AttributeModifier.Operation.ADD_VALUE));
+			*///?} else {
+			/*armor.addTransientModifier(new AttributeModifier(LEAF_ARMOR, "Axolotl armor bonus", 15, AttributeModifier.Operation.ADDITION));
+			*///?}
+		}
+	}
+
+	@Override
 	public boolean hasLeaf() {
-		return entityData.get(HAS_LEAF);
+		return this.entityData.get(HAS_LEAF);
 	}
 
 	@Override
 	public float getLeafDurability() {
-		return entityData.get(LEAF_DURABILITY);
+		return this.entityData.get(LEAF_DURABILITY);
 	}
 
 	@Override
-	public void setLeafDurability(float damage) {
-		entityData.set(LEAF_DURABILITY, damage);
-
-		if (hasLeaf() && getLeafDurability() < 0) {
+	public void setLeafDurability(float durability) {
+		this.entityData.set(LEAF_DURABILITY, durability);
+		if (hasLeaf() && durability < 0) {
 			setLeaf(false);
-			setLeafDurability(0);
-			playSound(SoundEvents.ITEM_BREAK, 0.5F, 1F);
+			this.playSound(SoundEvents.ITEM_BREAK/*? if >=1.21.2 {*/.value()/*?}*/, 0.5F, 1F);
 		}
-
 	}
 
 	@Override
 	public int getMouthOpenTicks() {
-		return entityData.get(MOUTH_OPEN_TICKS);
+		return this.entityData.get(MOUTH_OPEN_TICKS);
 	}
 
 	@Override
 	public void setMouthOpenTicks(int ticks) {
-		entityData.set(MOUTH_OPEN_TICKS, ticks);
-	}
-
-	@Override
-	public void setGuiAge(int guiAge) {
-		this.guiAge = guiAge;
+		this.entityData.set(MOUTH_OPEN_TICKS, (byte) ticks);
 	}
 
 	@Override
@@ -244,14 +251,9 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 		return guiAge;
 	}
 
-	public Axolotl getEntity() {
-		return (Axolotl) ((Object) this);
-	}
-
-	static {
-		HAS_LEAF = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.BOOLEAN);
-		LEAF_DURABILITY = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.FLOAT);
-		MOUTH_OPEN_TICKS = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.INT);
+	@Override
+	public void setGuiAge(int guiAge) {
+		this.guiAge = guiAge;
 	}
 
 }

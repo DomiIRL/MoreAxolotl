@@ -2,17 +2,12 @@
   "required": true,
   "minVersion": "0.8",
   "package": "de.kxmischesdomi.more_axolotl.mixin",
-  "compatibilityLevel": "JAVA_16",
+  "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "common.AxolotlBreedingMixin",
+    "common.AxolotlInvoker",
     "common.AxolotlMixin",
-    "common.AxolotlVariantMixin",
-    "server.AxolotlVariantAccessor"
-  ],
-  "client": [
-    "client.AxolotlRendererMixin",
-    "client.ClientLevelMixin",
-    "client.EntityRendererMixin",
-    "client.LivingEntityRendererMixin"
+    "common.AxolotlVariantAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

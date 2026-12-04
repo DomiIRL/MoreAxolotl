@@ -6,19 +6,16 @@ package de.kxmischesdomi.more_axolotl.common;
  */
 public interface AxolotlAccessor {
 
-	int getVariantId();
-
 	void setLeaf(boolean leaf);
 	boolean hasLeaf();
 
 	float getLeafDurability();
-	void setLeafDurability(float damage);
+	void setLeafDurability(float durability);
 
 	int getMouthOpenTicks();
 	void setMouthOpenTicks(int ticks);
 
 	int getGuiAge();
 	void setGuiAge(int age);
-
 
 }
