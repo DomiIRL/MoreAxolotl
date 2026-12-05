@@ -8,6 +8,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 //? if >=1.20 {
@@ -34,7 +35,7 @@ public class MoreAxolotlForge {
 	// Forge before 1.20 only calls a no-argument mod constructor
 	public MoreAxolotlForge() {
 		FMLJavaModLoadingContext context = FMLJavaModLoadingContext.get();
-		MoreAxolotl.registerVariants();
+		context.getModEventBus().addListener(MoreAxolotlForge::onCommonSetup);
 
 		//? if >=1.19.3 {
 		context.getModEventBus().addListener(MoreAxolotlForge::onRegister);
@@ -53,6 +54,13 @@ public class MoreAxolotlForge {
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			MoreAxolotlForgeClient.init();
 		}
+	}
+
+	// MavAPI 1 adds a variant by copying Axolotl.Variant.values() without a lock, and MAVM registers from its own
+	// constructor, which Forge runs in parallel with this one, so registering in the constructor as well loses one mod's variants
+	// now and then. Enqueued work runs on the main thread after every mod constructor has finished.
+	private static void onCommonSetup(FMLCommonSetupEvent event) {
+		event.enqueueWork(MoreAxolotl::registerVariants);
 	}
 
 	//? if >=1.19 {
