@@ -10,8 +10,7 @@ base.archivesName = prop("mod.archives_name")
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
-    sc.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
-    else -> JavaVersion.VERSION_17
+    else -> JavaVersion.VERSION_21
 }
 
 repositories {
@@ -64,7 +63,7 @@ tasks {
         )
         inputs.properties(props)
         filesMatching("fabric.mod.json") { expand(props) }
-        exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta")
+        exclude("META-INF/neoforge.mods.toml")
     }
 
     withType<Jar> {

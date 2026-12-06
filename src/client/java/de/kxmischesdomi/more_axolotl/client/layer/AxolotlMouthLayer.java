@@ -42,11 +42,7 @@ public class AxolotlMouthLayer<M extends EntityModel<? super AxolotlRenderState>
 	}
 
 	private static boolean exists(Identifier texture) {
-		//? if >=1.19 {
 		return Minecraft.getInstance().getResourceManager().getResource(texture).isPresent();
-		//?} else {
-		/*return Minecraft.getInstance().getResourceManager().hasResource(texture);
-		*///?}
 	}
 
 }

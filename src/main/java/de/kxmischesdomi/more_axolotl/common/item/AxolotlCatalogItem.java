@@ -56,14 +56,9 @@ public class AxolotlCatalogItem extends Item {
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
 		tooltip.accept(tooltipLine());
 	}
-	//?} else if >=1.20.5 {
+	//?} else {
 	/*@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(tooltipLine());
-	}
-	*///?} else {
-	/*@Override
-	public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(tooltipLine());
 	}
 	*///?}

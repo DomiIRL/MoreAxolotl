@@ -1,6 +1,5 @@
 package de.kxmischesdomi.more_axolotl.common;
 
-import de.kxmischesdomi.more_axolotl.util.Ids;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 
@@ -20,11 +19,11 @@ import static de.kxmischesdomi.more_axolotl.common.CustomAxolotlVariant.*;
  */
 public final class AxolotlVariantManager {
 
-	public static final Identifier LUCY = Ids.of("minecraft", "lucy");
-	public static final Identifier WILD = Ids.of("minecraft", "wild");
-	public static final Identifier GOLD = Ids.of("minecraft", "gold");
-	public static final Identifier CYAN = Ids.of("minecraft", "cyan");
-	public static final Identifier BLUE = Ids.of("minecraft", "blue");
+	public static final Identifier LUCY = Identifier.fromNamespaceAndPath("minecraft", "lucy");
+	public static final Identifier WILD = Identifier.fromNamespaceAndPath("minecraft", "wild");
+	public static final Identifier GOLD = Identifier.fromNamespaceAndPath("minecraft", "gold");
+	public static final Identifier CYAN = Identifier.fromNamespaceAndPath("minecraft", "cyan");
+	public static final Identifier BLUE = Identifier.fromNamespaceAndPath("minecraft", "blue");
 	public static final List<Identifier> VANILLA = List.of(LUCY, WILD, GOLD, CYAN, BLUE);
 
 	// Variants obtainable by breeding a specific pair with each other

@@ -4,7 +4,6 @@ import de.kxmischesdomi.more_axolotl.common.AxolotlAccessor;
 import de.kxmischesdomi.more_axolotl.common.AxolotlVariantManager;
 import de.kxmischesdomi.more_axolotl.common.CustomAxolotlVariant;
 import de.kxmischesdomi.more_axolotl.common.VariantAccess;
-import de.kxmischesdomi.more_axolotl.util.Ids;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
 
@@ -33,11 +32,11 @@ public record AxolotlLook(Identifier variant, boolean renamed, boolean leaf, flo
 
 	// Where MavAPI looks for a variant's texture, and where MoreAxolotl keeps its own
 	public Identifier texture() {
-		return Ids.of(variant.getNamespace(), "textures/entity/axolotl/axolotl_" + variant.getPath() + ".png");
+		return Identifier.fromNamespaceAndPath(variant.getNamespace(), "textures/entity/axolotl/axolotl_" + variant.getPath() + ".png");
 	}
 
 	public Identifier mouthTexture() {
-		return Ids.of(variant.getNamespace(), "textures/entity/axolotl/mouth/axolotl_" + variant.getPath() + "_mouth.png");
+		return Identifier.fromNamespaceAndPath(variant.getNamespace(), "textures/entity/axolotl/mouth/axolotl_" + variant.getPath() + "_mouth.png");
 	}
 
 }

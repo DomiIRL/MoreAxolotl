@@ -87,11 +87,7 @@ public abstract class AxolotlLayer<M extends EntityModel<? super AxolotlRenderSt
 		VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
 		int overlay = isBody() ? LivingEntityRenderer.getOverlayCoords(axolotl, 0) : OverlayTexture.NO_OVERLAY;
 		int color = color(look);
-		//? if >=1.21 {
 		this.getParentModel().renderToBuffer(poseStack, consumer, light, overlay, color);
-		//?} else {
-		/^this.getParentModel().renderToBuffer(poseStack, consumer, light, overlay, (color >> 16 & 0xFF) / 255f, (color >> 8 & 0xFF) / 255f, (color & 0xFF) / 255f, 1.0F);
-		^///?}
 	}
 	*///?}
 

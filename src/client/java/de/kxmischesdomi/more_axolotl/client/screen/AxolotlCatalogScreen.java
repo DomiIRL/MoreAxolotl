@@ -32,11 +32,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 //?} else if >=1.21.2 {
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
-//? if <1.20 {
-/*import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiComponent;
-*///?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -83,12 +78,8 @@ public class AxolotlCatalogScreen extends Screen {
 
 	@Override
 	protected void init() {
-		//? if >=1.19.3 {
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
 			.bounds(this.width / 2 - 100, this.height / 2 + 100, 200, 20).build());
-		//?} else {
-		/*this.addRenderableWidget(new Button(this.width / 2 - 100, this.height / 2 + 100, 200, 20, CommonComponents.GUI_DONE, button -> this.onClose()));
-		*///?}
 		int x = this.width / 2;
 		int y = this.height / 2;
 		this.nextPageButton = this.addRenderableWidget(new PageButton(x + 105, y + 65, true, button -> setPage(page + 1), true));
@@ -96,7 +87,7 @@ public class AxolotlCatalogScreen extends Screen {
 		updatePageButtons();
 	}
 
-	// The book goes under the widgets: from 1.20.2 Screen.render draws the background itself, before them
+	// The book goes under the widgets: Screen.render draws the background itself, before them
 	//? if >=26.1 {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
@@ -109,7 +100,7 @@ public class AxolotlCatalogScreen extends Screen {
 		super.extractRenderState(graphics, mouseX, mouseY, delta);
 		renderPages(graphics, mouseX, mouseY);
 	}
-	//?} else if >=1.20.2 {
+	//?} else {
 	/*@Override
 	public void renderBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
 		super.renderBackground(graphics, mouseX, mouseY, delta);
@@ -119,23 +110,6 @@ public class AxolotlCatalogScreen extends Screen {
 	@Override
 	public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
 		super.render(graphics, mouseX, mouseY, delta);
-		renderPages(graphics, mouseX, mouseY);
-	}
-	*///?} else if >=1.20 {
-	/*@Override
-	public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		this.renderBackground(graphics);
-		blitBook(graphics);
-		super.render(graphics, mouseX, mouseY, delta);
-		renderPages(graphics, mouseX, mouseY);
-	}
-	*///?} else {
-	/*@Override
-	public void render(PoseStack poseStack, int mouseX, int mouseY, float delta) {
-		GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(poseStack);
-		this.renderBackground(poseStack);
-		blitBook(graphics);
-		super.render(poseStack, mouseX, mouseY, delta);
 		renderPages(graphics, mouseX, mouseY);
 	}
 	*///?}
@@ -219,18 +193,7 @@ public class AxolotlCatalogScreen extends Screen {
 		if (hoveredSummonButton == null || player == null || !player.isCreative()) {
 			return;
 		}
-		//? if mav2 {
-		String command = "summon minecraft:axolotl ~ ~ ~ {variant:\"" + hoveredSummonButton + "\"}";
-		//?} else {
-		/*String command = "summon minecraft:axolotl ~ ~ ~ {Variant:\"" + hoveredSummonButton + "\"}";
-		*///?}
-		//? if >=1.19.3 {
-		player.connection.sendCommand(command);
-		//?} else if >=1.19 {
-		/*player.commandUnsigned(command);
-		*///?} else {
-		/*player.chat("/" + command);
-		*///?}
+		player.connection.sendCommand("summon minecraft:axolotl ~ ~ ~ {variant:\"" + hoveredSummonButton + "\"}");
 	}
 
 	private void updatePageButtons() {
@@ -276,12 +239,8 @@ public class AxolotlCatalogScreen extends Screen {
 		graphics.blit(RenderPipelines.GUI_TEXTURED, CATALOG, x, y, 0, 0, UI_WIDTH, UI_HEIGHT, UI_WIDTH, UI_HEIGHT);
 		//?} else if >=1.21.2 {
 		/*graphics.blit(RenderType::guiTextured, CATALOG, x, y, 0, 0, UI_WIDTH, UI_HEIGHT, UI_WIDTH, UI_HEIGHT);
-		*///?} else if >=1.20 {
-		/*graphics.blit(CATALOG, x, y, 0, 0, UI_WIDTH, UI_HEIGHT, UI_WIDTH, UI_HEIGHT);
 		*///?} else {
-		/*RenderSystem.setShaderTexture(0, CATALOG);
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		GuiComponent.blit(graphics.pose(), x, y, 0, 0, UI_WIDTH, UI_HEIGHT, UI_WIDTH, UI_HEIGHT);
+		/*graphics.blit(CATALOG, x, y, 0, 0, UI_WIDTH, UI_HEIGHT, UI_WIDTH, UI_HEIGHT);
 		*///?}
 	}
 
@@ -301,10 +260,8 @@ public class AxolotlCatalogScreen extends Screen {
 		*///?}
 		//? if >=26.1 {
 		graphics.text(this.font, text, scaledX, scaledY, TEXT_COLOR, false);
-		//?} else if >=1.20 {
+		//?} else {
 		/*graphics.drawString(this.font, text, scaledX, scaledY, TEXT_COLOR, false);
-		*///?} else {
-		/*this.font.draw(graphics.pose(), text, scaledX, scaledY, TEXT_COLOR);
 		*///?}
 		//? if >=1.21.6 {
 		graphics.pose().popMatrix();
@@ -316,43 +273,29 @@ public class AxolotlCatalogScreen extends Screen {
 	private void item(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
 		//? if >=26.1 {
 		graphics.fakeItem(stack, x, y);
-		//?} else if >=1.20 {
+		//?} else {
 		/*graphics.renderFakeItem(stack, x, y);
-		*///?} else if >=1.19.4 {
-		/*this.itemRenderer.renderGuiItem(graphics.pose(), stack, x, y);
-		*///?} else {
-		/*this.itemRenderer.renderGuiItem(stack, x, y);
 		*///?}
 	}
 
 	private void tooltip(GuiGraphicsExtractor graphics, Component text, int mouseX, int mouseY) {
 		//? if >=1.21.6 {
 		graphics.setTooltipForNextFrame(this.font, text, mouseX, mouseY);
-		//?} else if >=1.20 {
+		//?} else {
 		/*graphics.renderTooltip(this.font, text, mouseX, mouseY);
-		*///?} else {
-		/*this.renderTooltip(graphics.pose(), text, mouseX, mouseY);
 		*///?}
 	}
 
 	// Feet at x, y, looking as if the mouse were 60 px right and 40 px below its eyes, like the original catalog
 	private static void entity(GuiGraphicsExtractor graphics, int x, int y, int size, LivingEntity entity) {
-		//? if >=1.20.2 {
 		int top = y - size;
 		int bottom = y + size / 3;
 		float lookX = x + 60;
 		float lookY = (top + bottom) / 2f + 40;
-		//?}
 		//? if >=26.1 {
 		InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, x - size, top, x + size, bottom, size, 0.0625f, lookX, lookY, entity);
-		//?} else if >=1.20.2 {
+		//?} else {
 		/*InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x - size, top, x + size, bottom, size, 0.0625f, lookX, lookY, entity);
-		*///?} else if >=1.20 {
-		/*InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x, y, size, -60, -40, entity);
-		*///?} else if >=1.19.4 {
-		/*InventoryScreen.renderEntityInInventoryFollowsMouse(graphics.pose(), x, y, size, -60, -40, entity);
-		*///?} else {
-		/*InventoryScreen.renderEntityInInventory(x, y, size, -60, -40, entity);
 		*///?}
 	}
 

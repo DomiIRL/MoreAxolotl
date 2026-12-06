@@ -5,7 +5,7 @@ mod.archives_name = "MoreAxolotl"
 deps.fabric_loader = "0.19.5"
 
 # mod.mavapi_compat is the lowest MavAPI whose API the node uses: 2.1.0 added AxolotlVariants.getVariant/setVariant
-# and MavApiRegistries, 1.1.0 setLegacyIndex, 1.2.0 dropped the fabric./forge. package prefix (its 1.21.4 builds report 1.2.0)
+# and MavApiRegistries
 loomx.loom_version = "1.18.4"
 
 ["26.3"]
@@ -113,15 +113,6 @@ mod.mavapi_compat = "[2.1.0,)"
 deps.neoforge = "21.5.98"
 deps.mavapi = "2.2.0+1.21.5-neoforge"
 
-["1.21.4"]
-mod.mc_releases = ["1.21.4"]
-
-[fabric."1.21.4"]
-mod.mc_compat = "1.21.4"
-mod.mavapi_compat = ">=1.2.0 <2"
-deps.fabric_api = "0.119.4+1.21.4"
-deps.mavapi = "1.2.1v2"
-
 ["1.21.1"]
 mod.mc_releases = ["1.21", "1.21.1"]
 
@@ -136,112 +127,3 @@ mod.mc_compat = "[1.21, 1.21.1]"
 mod.mavapi_compat = "[2.1.0,)"
 deps.neoforge = "21.1.259"
 deps.mavapi = "2.4.0+1.21.1-neoforge"
-
-["1.20.6"]
-mod.mc_releases = ["1.20.5", "1.20.6"]
-
-[fabric."1.20.6"]
-mod.mc_compat = ">=1.20.5 <=1.20.6"
-mod.mavapi_compat = ">=1.2.0 <2"
-deps.fabric_api = "0.100.8+1.20.6"
-deps.mavapi = "1.2.0"
-
-["1.20.4"]
-mod.mc_releases = ["1.20.3", "1.20.4"]
-
-[fabric."1.20.4"]
-mod.mc_compat = ">=1.20.3 <=1.20.4"
-mod.mavapi_compat = ">=1.1.0 <2"
-deps.fabric_api = "0.97.3+1.20.4"
-deps.mavapi = "1.1.4"
-deps.mavapi_package = "fabric"
-
-["1.20.1"]
-mod.mc_releases = ["1.20", "1.20.1"]
-
-[fabric."1.20.1"]
-mod.mc_compat = ">=1.20 <=1.20.1"
-mod.mavapi_compat = ">=1.1.0 <2"
-deps.fabric_api = "0.92.12+1.20.1"
-deps.mavapi = "1.1.4"
-deps.mavapi_package = "fabric"
-
-[forge."1.20.1"]
-mod.mc_compat = "[1.20, 1.20.1]"
-mod.mavapi_compat = "[1.1.0,2)"
-deps.forge = "47.4.26"
-mod.pack_format = "15"
-deps.mavapi = "1.1.4"
-deps.mavapi_package = "forge"
-
-["1.19.4"]
-mod.mc_releases = ["1.19.4"]
-
-[fabric."1.19.4"]
-mod.mc_compat = "1.19.4"
-mod.mavapi_compat = ">=1.0.0 <2"
-deps.fabric_api = "0.87.2+1.19.4"
-deps.mavapi = "1.0.4-mc1.19.4"
-deps.mavapi_package = "fabric"
-
-[forge."1.19.4"]
-mod.mc_compat = "[1.19.4]"
-mod.mavapi_compat = "[1.0.0,2)"
-deps.forge = "45.4.5"
-mod.pack_format = "13"
-deps.mavapi = "1.0.4-mc1.19.4"
-deps.mavapi_package = "forge"
-
-["1.19.3"]
-mod.mc_releases = ["1.19.3"]
-
-[fabric."1.19.3"]
-mod.mc_compat = "1.19.3"
-mod.mavapi_compat = ">=1.0.0 <2"
-deps.fabric_api = "0.76.1+1.19.3"
-deps.mavapi = "1.0.3-mc1.19.3"
-deps.mavapi_package = "fabric"
-
-[forge."1.19.3"]
-mod.mc_compat = "[1.19.3]"
-mod.mavapi_compat = "[1.0.0,2)"
-deps.forge = "44.1.23"
-mod.pack_format = "12"
-deps.mavapi = "1.0.3-mc1.19.3"
-deps.mavapi_package = "forge"
-
-["1.19.2"]
-mod.mc_releases = ["1.19.2"]
-
-[fabric."1.19.2"]
-mod.mc_compat = "1.19.2"
-mod.mavapi_compat = ">=1.1.0 <2"
-deps.fabric_api = "0.77.0+1.19.2"
-deps.mavapi = "1.1.1-mc1.19.2"
-deps.mavapi_package = "fabric"
-
-[forge."1.19.2"]
-mod.mc_compat = "[1.19.2]"
-mod.mavapi_compat = "[1.1.0,2)"
-deps.forge = "43.5.2"
-mod.pack_format = "9"
-deps.mavapi = "1.1.1-mc1.19.2"
-deps.mavapi_package = "forge"
-
-["1.18.2"]
-mod.mc_releases = ["1.18.2"]
-
-[fabric."1.18.2"]
-mod.mc_compat = "1.18.2"
-mod.mavapi_compat = ">=1.0.0 <2"
-deps.fabric_api = "0.77.0+1.18.2"
-deps.mavapi = "1.0.1-mc1.18.2"
-deps.mavapi_package = "fabric"
-
-[forge."1.18.2"]
-mod.mc_compat = "[1.18.2]"
-mod.mavapi_compat = "[1.0.0,2)"
-deps.forge = "40.3.12"
-mod.pack_format = "8"
-deps.mavapi = "1.0.1-mc1.18.2"
-deps.mavapi_package = "forge"

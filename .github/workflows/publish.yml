@@ -20,7 +20,7 @@ permissions:
 
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
-  # Only the job's node is configured; configuring all of them sets up every Forge version and one flaky one fails the job
+  # Only the job's node is configured
   GRADLE_ARGS: --configure-on-demand --no-configuration-cache
 
 jobs:

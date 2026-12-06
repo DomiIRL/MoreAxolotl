@@ -4,7 +4,6 @@ pluginManagement {
         gradlePluginPortal()
         maven("https://maven.fabricmc.net/") { name = "FabricMC" }
         maven("https://maven.neoforged.net/releases/") { name = "NeoForged" }
-        maven("https://maven.minecraftforge.net/") { name = "MinecraftForge" }
         maven("https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
     }
 }
@@ -18,13 +17,10 @@ plugins {
 
 stonecutter {
     create(rootProject) {
-        // One node per Minecraft version and loader, at versions/<version>-<loader>. The loaders per version
-        // are the ones MavAPI ships for it. Forge only exists up to 1.20.1 there, which runs on SRG names
-        // and is built by the reobfuscating legacy build.
+        // One node per Minecraft version and loader, at versions/<version>-<loader>: the versions MavAPI 2 supports
         fun mc(version: String, vararg loaders: String) {
             for (loader in loaders) {
-                val script = if (loader == "forge") "legacyforge" else loader
-                version("$version-$loader", version).buildscript("build.$script.gradle.kts")
+                version("$version-$loader", version).buildscript("build.$loader.gradle.kts")
             }
         }
 
@@ -35,16 +31,7 @@ stonecutter {
         mc("1.21.10", "fabric", "neoforge")
         mc("1.21.8", "fabric", "neoforge")
         mc("1.21.5", "fabric", "neoforge")
-        mc("1.21.4", "fabric")
         mc("1.21.1", "fabric", "neoforge")
-        mc("1.20.6", "fabric")
-        mc("1.20.4", "fabric")
-        // NeoForge 1.20.1 is a Forge 47.1 fork and loads the Forge jar
-        mc("1.20.1", "fabric", "forge")
-        mc("1.19.4", "fabric", "forge")
-        mc("1.19.3", "fabric", "forge")
-        mc("1.19.2", "fabric", "forge")
-        mc("1.18.2", "fabric", "forge")
         vcsVersion = "26.3-fabric"
     }
 }

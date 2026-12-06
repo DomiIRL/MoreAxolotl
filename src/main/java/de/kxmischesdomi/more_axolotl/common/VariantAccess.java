@@ -1,25 +1,19 @@
 package de.kxmischesdomi.more_axolotl.common;
 
-import de.kxmischesdomi.more_axolotl.util.Ids;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.animal.axolotl.Axolotl;
-
-import java.util.Comparator;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
-//? if mav2 {
 import io.github.akashiikun.mavapi.api.v2.AxolotlVariant;
 import io.github.akashiikun.mavapi.api.v2.AxolotlVariants;
 import io.github.akashiikun.mavapi.api.v2.MavApiRegistries;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-//?} else {
-/*import de.kxmischesdomi.more_axolotl.mixin.common.AxolotlInvoker;
-import de.kxmischesdomi.more_axolotl.mixin.common.AxolotlVariantAccessor;
-*///?}
+import net.minecraft.world.entity.animal.axolotl.Axolotl;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public final class VariantAccess {
 
@@ -27,31 +21,15 @@ public final class VariantAccess {
 	}
 
 	public static Identifier get(Axolotl axolotl) {
-		//? if mav2 {
 		return id(AxolotlVariants.getVariant(axolotl));
-		//?} else {
-		/*return id(axolotl.getVariant());
-		*///?}
 	}
 
 	public static void set(Axolotl axolotl, Identifier id) {
-		//? if mav2 {
 		holder(axolotl.registryAccess(), id).ifPresent(holder -> AxolotlVariants.setVariant(axolotl, holder));
-		//?} else {
-		/*Axolotl.Variant variant = variant(id);
-		if (variant != null) {
-			((AxolotlInvoker) axolotl).moreAxolotl$setVariant(variant);
-		}
-		*///?}
 	}
 
 	public static boolean isRare(RegistryAccess access, Identifier id) {
-		//? if mav2 {
 		return holder(access, id).map(holder -> holder.value().rare()).orElse(false);
-		//?} else {
-		/*Axolotl.Variant variant = variant(id);
-		return variant != null && !((AxolotlVariantAccessor) (Object) variant).isCommon();
-		*///?}
 	}
 
 	// Vanilla variants first, then MoreAxolotl's in catalog order, then those of other mods
@@ -69,7 +47,6 @@ public final class VariantAccess {
 		return ids(access).filter(id -> isRare(access, id)).collect(Collectors.toList());
 	}
 
-	//? if mav2 {
 	private static Stream<Identifier> ids(RegistryAccess access) {
 		//? if >=1.21.2 {
 		return access.lookupOrThrow(MavApiRegistries.AXOLOTL_VARIANT).listElements().map(VariantAccess::id);
@@ -78,7 +55,7 @@ public final class VariantAccess {
 		*///?}
 	}
 
-	private static java.util.Optional<? extends Holder<AxolotlVariant>> holder(RegistryAccess access, Identifier id) {
+	private static Optional<? extends Holder<AxolotlVariant>> holder(RegistryAccess access, Identifier id) {
 		ResourceKey<AxolotlVariant> key = ResourceKey.create(MavApiRegistries.AXOLOTL_VARIANT, id);
 		//? if >=1.21.2 {
 		return access.lookupOrThrow(MavApiRegistries.AXOLOTL_VARIANT).get(key);
@@ -94,27 +71,5 @@ public final class VariantAccess {
 		/*return holder.unwrapKey().orElseThrow().location();
 		*///?}
 	}
-	//?} else {
-	/*private static Stream<Identifier> ids(RegistryAccess access) {
-		return variants().map(VariantAccess::id);
-	}
-
-	private static Stream<Axolotl.Variant> variants() {
-		//? if <1.19 {
-		/^return Stream.of(AxolotlVariantAccessor.moreAxolotl$byId()).filter(java.util.Objects::nonNull);
-		^///?} else {
-		return Stream.of(Axolotl.Variant.values());
-		//?}
-	}
-
-	public static Axolotl.Variant variant(Identifier id) {
-		return variants().filter(variant -> id(variant).equals(id)).findFirst().orElse(null);
-	}
-
-	// MavAPI 1 names its variants by their full id, vanilla ones keep their bare name
-	private static Identifier id(Axolotl.Variant variant) {
-		return Ids.parse(((AxolotlVariantAccessor) (Object) variant).moreAxolotl$name());
-	}
-	*///?}
 
 }

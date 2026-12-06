@@ -1,5 +1,5 @@
 # Builds every node on each push to a branch and on pull requests, one job per loader.
-# Each job configures only its own nodes; configuring all of them makes ForgeGradle set up every Forge version.
+# Each job configures only its own nodes.
 
 name: build
 on:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        loader: [fabric, neoforge, forge]
+        loader: [fabric, neoforge]
     name: build ${{ matrix.loader }}
     steps:
       - name: checkout repository

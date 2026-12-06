@@ -9,36 +9,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-// Adds the mixins that only apply on some nodes, a mixin json can't be versioned
-public abstract class MixinPlugin implements IMixinConfigPlugin {
+// Adds the client mixins that only apply on some nodes, a mixin json can't be versioned
+public final class MixinPlugin implements IMixinConfigPlugin {
 
-	public static final class Common extends MixinPlugin {
-
-		@Override
-		public List<String> getMixins() {
-			List<String> mixins = new ArrayList<>();
-			//? if !mav2 {
-			/*mixins.add("common.AxolotlInvoker");
-			mixins.add("common.AxolotlVariantAccessor");
-			*///?}
+	@Override
+	public List<String> getMixins() {
+		List<String> mixins = new ArrayList<>();
+		// NeoForge loads the client config on servers too and only skips its "client" list there
+		if (MixinEnvironment.getDefaultEnvironment().getSide() != MixinEnvironment.Side.CLIENT) {
 			return mixins;
 		}
-	}
-
-	public static final class Client extends MixinPlugin {
-
-		@Override
-		public List<String> getMixins() {
-			List<String> mixins = new ArrayList<>();
-			// Forge and NeoForge load the client config on servers too and only skip its "client" list there
-			if (MixinEnvironment.getDefaultEnvironment().getSide() != MixinEnvironment.Side.CLIENT) {
-				return mixins;
-			}
-			//? if >=1.21.2 {
-			mixins.add("client.AxolotlRenderStateMixin");
-			//?}
-			return mixins;
-		}
+		//? if >=1.21.2 {
+		mixins.add("client.AxolotlRenderStateMixin");
+		//?}
+		return mixins;
 	}
 
 	@Override

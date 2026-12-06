@@ -73,7 +73,7 @@ tasks {
         )
         inputs.properties(props)
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
-        exclude("fabric.mod.json", "META-INF/mods.toml", "pack.mcmeta")
+        exclude("fabric.mod.json")
     }
 
     named("createMinecraftArtifacts") {

@@ -17,8 +17,8 @@ public final class RainbowRendering {
 	public static int color(int age) {
 		int step = age / TICKS_PER_COLOR;
 		int colors = DyeColor.values().length;
-		int from = diffuse(DyeColor.byId(step % colors));
-		int to = diffuse(DyeColor.byId((step + 1) % colors));
+		int from = DyeColor.byId(step % colors).getTextureDiffuseColor();
+		int to = DyeColor.byId((step + 1) % colors).getTextureDiffuseColor();
 		float progress = (float) (age % TICKS_PER_COLOR) / TICKS_PER_COLOR;
 		int red = lerp(progress, from >> 16 & 0xFF, to >> 16 & 0xFF);
 		int green = lerp(progress, from >> 8 & 0xFF, to >> 8 & 0xFF);
@@ -28,15 +28,6 @@ public final class RainbowRendering {
 
 	private static int lerp(float progress, int from, int to) {
 		return Math.round(from * (1 - progress) + to * progress);
-	}
-
-	private static int diffuse(DyeColor color) {
-		//? if >=1.21 {
-		return color.getTextureDiffuseColor();
-		//?} else {
-		/*float[] rgb = color.getTextureDiffuseColors();
-		return (int) (rgb[0] * 255) << 16 | (int) (rgb[1] * 255) << 8 | (int) (rgb[2] * 255);
-		*///?}
 	}
 
 }

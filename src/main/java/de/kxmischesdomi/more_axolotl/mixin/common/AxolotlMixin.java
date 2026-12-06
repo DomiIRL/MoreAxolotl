@@ -6,11 +6,13 @@ import de.kxmischesdomi.more_axolotl.common.AxolotlVariantManager;
 import de.kxmischesdomi.more_axolotl.common.CustomAxolotlVariant;
 import de.kxmischesdomi.more_axolotl.common.VariantAccess;
 import de.kxmischesdomi.more_axolotl.util.Tags;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,6 +26,7 @@ import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -37,17 +40,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 //?}
-//? if >=1.20.5 {
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.component.CustomData;
-//?}
-//? if >=1.21 {
-import de.kxmischesdomi.more_axolotl.util.Ids;
-import net.minecraft.resources.Identifier;
-//?} else {
-/*import java.util.UUID;
-import net.minecraft.world.entity.Entity;
-*///?}
 
 /**
  * @author KxmischesDomi | https://github.com/kxmischesdomi
@@ -61,11 +53,7 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 	@Unique private static final EntityDataAccessor<Float> LEAF_DURABILITY = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.FLOAT);
 	@Unique private static final EntityDataAccessor<Byte> MOUTH_OPEN_TICKS = SynchedEntityData.defineId(Axolotl.class, EntityDataSerializers.BYTE);
 
-	//? if >=1.21 {
-	@Unique private static final Identifier LEAF_ARMOR = Ids.of(MoreAxolotl.NAMESPACE, "leaf_armor");
-	//?} else {
-	/*@Unique private static final UUID LEAF_ARMOR = UUID.fromString("0b66fd1e-2b86-11ec-8d3d-0242ac130003");
-	*///?}
+	@Unique private static final Identifier LEAF_ARMOR = MoreAxolotl.id("leaf_armor");
 
 	@Unique private int guiAge = 0;
 
@@ -73,21 +61,12 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 		super(entityType, level);
 	}
 
-	//? if >=1.20.5 {
 	@Inject(method = "defineSynchedData", at = @At("TAIL"))
 	private void moreAxolotl$defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
 		builder.define(HAS_LEAF, false);
 		builder.define(LEAF_DURABILITY, 0f);
 		builder.define(MOUTH_OPEN_TICKS, (byte) 0);
 	}
-	//?} else {
-	/*@Inject(method = "defineSynchedData", at = @At("TAIL"))
-	private void moreAxolotl$defineSynchedData(CallbackInfo ci) {
-		this.entityData.define(HAS_LEAF, false);
-		this.entityData.define(LEAF_DURABILITY, 0f);
-		this.entityData.define(MOUTH_OPEN_TICKS, (byte) 0);
-	}
-	*///?}
 
 	//? if >=1.21.6 {
 	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
@@ -114,11 +93,7 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 
 	@Inject(method = "saveToBucketTag", at = @At("TAIL"))
 	private void moreAxolotl$saveToBucketTag(ItemStack stack, CallbackInfo ci) {
-		//? if >=1.20.5 {
 		CustomData.update(DataComponents.BUCKET_ENTITY_DATA, stack, this::writeLeaf);
-		//?} else {
-		/*writeLeaf(stack.getOrCreateTag());
-		*///?}
 	}
 
 	@Inject(method = "loadFromBucketTag", at = @At("TAIL"))
@@ -168,18 +143,11 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 		}
 	}
 
-	// From 1.21 Axolotl no longer overrides doHurtTarget, Mob.doHurtTarget calls playAttackSound on a hit
-	//? if >=1.21 {
+	// Axolotl does not override doHurtTarget; Mob.doHurtTarget calls playAttackSound on a hit
 	@Inject(method = "playAttackSound", at = @At("HEAD"))
 	private void moreAxolotl$openMouthOnAttack(CallbackInfo ci) {
 		setMouthOpenTicks(Math.max(getMouthOpenTicks(), 10));
 	}
-	//?} else {
-	/*@Inject(method = "doHurtTarget", at = @At("HEAD"))
-	private void moreAxolotl$openMouthOnAttack(Entity target, CallbackInfoReturnable<Boolean> cir) {
-		setMouthOpenTicks(Math.max(getMouthOpenTicks(), 10));
-	}
-	*///?}
 
 	@Inject(method = "usePlayerItem", at = @At("HEAD"), cancellable = true)
 	private void moreAxolotl$usePlayerItem(Player player, InteractionHand hand, ItemStack stack, CallbackInfo ci) {
@@ -221,13 +189,7 @@ public abstract class AxolotlMixin extends Animal implements AxolotlAccessor {
 		}
 		armor.removeModifier(LEAF_ARMOR);
 		if (hasLeaf()) {
-			//? if >=1.21 {
 			armor.addTransientModifier(new AttributeModifier(LEAF_ARMOR, 15, AttributeModifier.Operation.ADD_VALUE));
-			//?} else if >=1.20.5 {
-			/*armor.addTransientModifier(new AttributeModifier(LEAF_ARMOR, "Axolotl armor bonus", 15, AttributeModifier.Operation.ADD_VALUE));
-			*///?} else {
-			/*armor.addTransientModifier(new AttributeModifier(LEAF_ARMOR, "Axolotl armor bonus", 15, AttributeModifier.Operation.ADDITION));
-			*///?}
 		}
 	}
 

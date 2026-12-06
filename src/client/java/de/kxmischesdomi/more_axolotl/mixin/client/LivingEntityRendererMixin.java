@@ -44,27 +44,10 @@ public abstract class LivingEntityRendererMixin {
 		rainbowColor = entity instanceof Axolotl axolotl ? AxolotlLook.of(axolotl).rainbowColor() : -1;
 	}
 
-	//? if >=1.21 {
 	@ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V"), index = 4)
 	private int moreAxolotl$tint(int color) {
 		return rainbowColor == -1 ? color : (color & 0xFF000000) | (rainbowColor & 0xFFFFFF);
 	}
-	//?} else {
-	/^@ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"), index = 4)
-	private float moreAxolotl$tintRed(float red) {
-		return rainbowColor == -1 ? red : (rainbowColor >> 16 & 0xFF) / 255f;
-	}
-
-	@ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"), index = 5)
-	private float moreAxolotl$tintGreen(float green) {
-		return rainbowColor == -1 ? green : (rainbowColor >> 8 & 0xFF) / 255f;
-	}
-
-	@ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"), index = 6)
-	private float moreAxolotl$tintBlue(float blue) {
-		return rainbowColor == -1 ? blue : (rainbowColor & 0xFF) / 255f;
-	}
-	^///?}
 	*///?}
 
 }
