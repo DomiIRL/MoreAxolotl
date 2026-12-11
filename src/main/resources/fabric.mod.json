@@ -6,7 +6,7 @@
 	"name": "More Axolotl",
 	"description": "Adds many new realistic axolotl types",
 	"authors": [
-		"KxmischesDomi",
+		"DomiIRL",
 		"SR VRAXX"
 	],
 	"contact": {
@@ -20,10 +20,10 @@
 
 	"entrypoints": {
 		"main": [
-			"de.kxmischesdomi.more_axolotl.fabric.MoreAxolotlFabric"
+			"dev.svrt.domiirl.more_axolotl.fabric.MoreAxolotlFabric"
 		],
 		"client": [
-			"de.kxmischesdomi.more_axolotl.fabric.MoreAxolotlFabricClient"
+			"dev.svrt.domiirl.more_axolotl.fabric.MoreAxolotlFabricClient"
 		]
 	},
 	"mixins": [

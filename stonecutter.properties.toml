@@ -1,5 +1,5 @@
 mod.version = "2.1.0"
-mod.group = "de.kxmischesdomi"
+mod.group = "dev.svrt.domiirl"
 mod.archives_name = "MoreAxolotl"
 
 deps.fabric_loader = "0.19.5"

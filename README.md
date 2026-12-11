@@ -5,7 +5,7 @@
 [![](https://i.imgur.com/Dv780sE.png)](https://modrinth.com/mod/fabric-api)
 [![](https://i.imgur.com/23doifg.png)](https://modrinth.com/mod/mavapi)
 [![](https://i.imgur.com/c1fCoHy.png)](https://discord.gg/7BSqZa9r3P)
-[![](https://i.imgur.com/GH0SZoc.png)](https://github.com/KxmischesDomi/MoreAxolotls/issues)
+[![](https://i.imgur.com/GH0SZoc.png)](https://github.com/DomiIRL/MoreAxolotl/issues)
 
 [![Downloads](http://cf.way2muchnoise.eu/full_548608_downloads.svg?badge_style=for_the_badge)](https://www.curseforge.com/minecraft/mc-mods/more-axolotls)
 [![Versions](http://cf.way2muchnoise.eu/versions/548608.svg?badge_style=for_the_badge)](https://www.curseforge.com/minecraft/mc-mods/more-axolotls)

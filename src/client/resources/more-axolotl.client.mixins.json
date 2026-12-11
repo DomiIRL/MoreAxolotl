@@ -1,9 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "de.kxmischesdomi.more_axolotl.mixin",
+  "package": "dev.svrt.domiirl.more_axolotl.mixin",
   "compatibilityLevel": "JAVA_17",
-  "plugin": "de.kxmischesdomi.more_axolotl.MixinPlugin",
+  "plugin": "dev.svrt.domiirl.more_axolotl.MixinPlugin",
   "client": [
     "client.AxolotlRendererMixin",
     "client.ClientLevelMixin",
